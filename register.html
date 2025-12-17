@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Login Form Example</title>
+  <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Rubik:400,700'>
+  <link rel="stylesheet" href="./login.css">
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registerForm').submit(function (e) {
+        e.preventDefault();
+
+        var formData = $(this).serialize();
+
+        $.ajax({
+          type: 'POST',
+          url: 'register.php', // your PHP file
+          data: formData,
+          dataType: 'json', // Expect JSON response
+          success: function (response) {
+            alert(response.message); // Show alert message from server response
+            $('#registerForm')[0].reset(); // Reset form fields
+          },
+          error: function (xhr, status, error) {
+            console.error(xhr.responseText);
+          }
+        });
+      });
+    });
+  </script>
+
+</head>
+
+<body>
+
+  <!-- partial:index.partial.html -->
+  <div class="login-form">
+    <h1>Registration</h1>
+    <form id="registerForm">
+      <div class="content">
+        <div class="input-field">
+          <input type="text" placeholder="Name" name="name" id="name" autofocus>
+        </div>
+        <div class="input-field">
+          <input type="email" placeholder="Email" name="email" id="email">
+        </div>
+        <div class="input-field">
+          <input type="password" placeholder="Password" name="password" id="password">
+        </div>
+
+      </div>
+      <div class="action">
+        <button type="submit">Register</button>
+      </div>
+    </form>
+  </div>
+  <!-- partial -->
+  <script src="./login.js"></script>
+
+</body>
+
+</html>

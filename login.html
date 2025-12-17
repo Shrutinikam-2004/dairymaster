@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form </title>
+  <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Rubik:400,700'>
+  <link rel="stylesheet" href="./login.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+  <div class="login-form">
+    <h1>Login</h1>
+    <form id="loginForm">
+      <div class="content">
+        <div class="input-field">
+          <input type="email" placeholder="Email" name="email" id="email" autofocus>
+        </div>
+        <div class="input-field">
+          <input type="password" placeholder="Password" name="password" id="password">
+        </div>
+      </div>
+      <div class="action">
+        <button type="submit">Login</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    $(document).ready(function () {
+      // Handle form submission
+      $('#loginForm').on('submit', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+          type: 'POST',
+          url: 'login.php',
+          data: $(this).serialize(),
+          dataType: 'json',
+          success: function (response) {
+            if (response.success) {
+              window.location.href = 'dashboard.php';
+            } else {
+              alert(response.message);
+            }
+          },
+          error: function () {
+            alert('An error occurred while processing your request.');
+          }
+        });
+      });
+
+      // Handle form reset
+      $('#resetButton').on('click', function () {
+        $('#loginForm')[0].reset();
+      });
+    });
+  </script>
+</body>
+
+</html>
